@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=stan">
 <link rel="stylesheet" href="fonts.css?v=1797206012">
 <link rel="stylesheet" href="phone.css?v=1797206012">
-<link rel="stylesheet" href="im.css?v=1797206012">
-<link rel="stylesheet" href="style.css?v=yoga1">
+<link rel="stylesheet" href="im.css?v=carousel1">
+<link rel="stylesheet" href="style.css?v=carousel1">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pm');setTimeout(function(){if(!window.__pmReady)document.documentElement.classList.remove('pm')},4000)}</script>
 <link rel="stylesheet" href="atelier.css?v=mobile4">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -169,9 +169,27 @@
           <div class="sheet"><div class="row"><span>7-Day Reset</span><b>$29</b></div><div class="fld">you@email.com</div><div class="pay">Pay $29</div><small class="tap">1-tap checkout</small></div>
           <span class="hbar"></span>
         </div>
-<div class="screen dark stan-im">
+<div class="screen dark stan-im" inert>
           <div class="im-app">
             <div class="im-msglist"><div class="im-msglist__inner" id="thread" aria-live="polite"></div></div>
+            <template id="stanley-carousel">
+              <div class="im-album">
+                <span class="im-photo__label" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="1.5" width="12.5" height="13" rx="2.5"/><path d="M3 5V15q0 3 3 3h9"/><path d="m6.5 12 4-4 3 3 2-2 3 3"/></svg>
+                  3 Photos
+                </span>
+                <button type="button" class="im-stack">
+                  <span class="im-pages">
+                    <span class="im-page im-cover"><b>Why we <br>built Stan</b></span>
+                    <span class="im-page im-idea"><b>One link <br>in your bio</b><span>For every course, download and coaching call you sell.</span></span>
+                    <span class="im-page im-close"><b>More time <br>to create</b></span>
+                  </span>
+                  <span class="im-count" aria-hidden="true"></span>
+                  <span class="im-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+              </div>
+            </template>
+            <span class="hbar" aria-hidden="true"></span>
             <span class="im-fade-top" aria-hidden="true"></span><span class="im-fade-bot" aria-hidden="true"></span>
             <div class="im-statusbar" aria-hidden="true"><div class="im-statusbar__time">9:41</div><div class="im-statusbar__right"><span class="im-sb-levels"></span></div></div>
             <div class="im-header" aria-hidden="true">
@@ -232,9 +250,9 @@ document.querySelectorAll('img[data-page-src]').forEach(function(image){
 });
 </script>
 <script src="hero8.js?v=cinema1"></script>
-<script src="stanley.js?v=1797206012"></script>
+<script src="stanley.js?v=carousel1"></script>
 
-<script src="app.js?v=mobile3"></script>
+<script src="app.js?v=carousel1"></script>
 <script src="review.js?v=spin2"></script>
 </body>
 </html>

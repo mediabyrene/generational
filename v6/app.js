@@ -154,8 +154,9 @@
     scopy.style.opacity=cl(1-t*2.6);
     stcopy.style.opacity=cl((t-.6)/.4);
     dark.style.opacity=cl((t-.46)/.08);
-    scopy.inert=t>.5;stcopy.inert=t<=.5;
+    scopy.inert=t>.5;stcopy.inert=dark.inert=t<=.5;
     store.classList.toggle('is-b',t>.5);
+    if(talk===0&&t<.35)talk=-1;
     if(talk<0&&t>.55)playTalk(0);
   }
   function loop(now){

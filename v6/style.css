@@ -768,11 +768,6 @@ html.pm .hero .btn.glassy{animation:in-rise 1.4s var(--e-out) .95s backwards}
 .rig .fb.st{background:#e9e9eb;color:#000}
 .edge{background:#B5B5BA}
 .edge.back{background:#8A8A8F}
-@media (max-width:900px){
-  /* the phone is cropped at the bottom here, so the conversation fills from the top */
-  .im-app>.im-msglist{justify-content:flex-start}
-  .im-fade-bot,.im-app>.im-inputbar{display:none}
-}
 .rig .fb{display:none}
 
 /* =====================================================================================
