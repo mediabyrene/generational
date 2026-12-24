@@ -37,7 +37,6 @@
 .h8-ph{opacity:0;transition:opacity 1.25s ease}
 .h8-ph.active{opacity:1}
 .h8-ph[data-i="0"]{--photo:url(photos/hero/joel.jpg);--crop:39%}
-.h8-ph[data-i="1"]{--photo:url(photos/hero/maggie.jpg);--crop:0%}
 .h8-ph[data-i="2"]{--photo:url(photos/hero/gary.jpg);--crop:27%}
 .h8-ph[data-i="2"] .portrait{background-size:max(100%,min(208svh,2704px)) auto}
 .h8-ph[data-i="3"]{--photo:url(photos/3.jpg);--crop:10%}
