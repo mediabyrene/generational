@@ -109,7 +109,7 @@
   var mark=$('.foot-mark'),markSvg=$('svg',mark);
   function playTalk(i){talk=i;if(window.__stanleyPlay)window.__stanleyPlay(i)}
   $$('.stan-copy .pick',store).forEach(function(b,i){b.addEventListener('click',function(){playTalk(i)})});
-  feats.forEach(function(b,i){b.addEventListener('click',function(){setStep(i+1)})});
+  feats.forEach(function(b){b.addEventListener('click',function(){setStep(Number(b.dataset.demo))})});
   var catalog=$('.st-scroll',store),cards=$$('.st-card',catalog),checkout=$('.sheet',store);
   var storefront=$('.store2',store);
   catalog.addEventListener('scroll',function(){
@@ -119,8 +119,8 @@
     store.dataset.step=n;
     checkout.inert=!open;
     storefront.classList.toggle('checking-out',open);
-    feats.forEach(function(l,i){
-      l.setAttribute('aria-pressed',String(i===n-1));
+    feats.forEach(function(l){
+      l.setAttribute('aria-pressed',String(Number(l.dataset.demo)===(n===2 ? 1 : n)));
     });
     var selected = n===4 ? 1 : n-1;
     cards.forEach(function(card,i){
