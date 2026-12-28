@@ -246,13 +246,8 @@ main .btn.glassy:not(.hero *, .h8s *):hover svg{translate:4px 0}
  #ecosystem-alt .btn.glassy.gs{padding:0 2cqw;font-size:clamp(11px,3.15cqw,17px);min-height:40px}
 }
 
-/* Glass controls in the page body. Keep the light chapter legible. */
+/* Glass controls in the page body. */
 main .btn.glassy.gs,.foot .btn.glassy{ text-shadow:none }
-#store .jcopy.b>.btn.glassy{
- color:#191627;background:linear-gradient(145deg,#ffffffbb,#bcb4db38 52%,#ffffff6e);
- box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px #36295642,inset 0 -3px 6px #6c619532,0 4px 10px #20154510;
- backdrop-filter:blur(14px)
-}
 #store .steps button{border:1px solid #ffffff36;border-radius:99px;background:linear-gradient(150deg,#ffffff24,#ffffff09);backdrop-filter:blur(10px)}
 #store .stan-copy .steps button{border-color:#24194a35}
 #store .steps button[aria-pressed=true]{border-color:var(--purple-brand);background-color:#8775ff20}

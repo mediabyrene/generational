@@ -71,3 +71,18 @@
  .hero-play{bottom:4%}
 }
 @media(prefers-reduced-motion:reduce){.h8-ph{transition:none}}
+
+.h8s .h8-ph figcaption{left:auto;right:calc(var(--pad) + 76px);bottom:6.5%;width:auto;min-height:0;display:grid;gap:3px;justify-items:end;text-align:right;
+  font-size:clamp(19px,1.55vw,26px);line-height:1.15;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.75)}
+.h8s .h8-ph figcaption b{font-weight:700;letter-spacing:.005em}
+.h8s .h8-ph figcaption span{display:block;font-size:clamp(14px,1.1vw,18px);line-height:1.3;color:#e9e8ee;text-wrap:balance}
+@media(max-width:900px) and (min-height:521px){
+ .h8s .h8-ph figcaption{right:calc(var(--pad) + 58px);bottom:3.5%;font-size:18px}
+ .h8s .h8-ph figcaption span{font-size:13.5px}
+}
+.h8s .h8-ph figcaption{justify-items:end;text-align:right}
+.h8s .h8-ph figcaption .ig{display:inline-flex;align-items:center;gap:.42em;margin-top:3px;color:#fff;font-weight:600}
+.h8s .h8-ph figcaption .ig svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
+.h8s .h8-ph figcaption .ig svg .d{fill:currentColor;stroke:none}
+.h8s .h8-ph figcaption .ig svg{order:-1;margin:0}
+.h8s .h8-ph figcaption{max-width:calc(100% - 2 * var(--pad) - 76px)}

@@ -1,0 +1,49 @@
+#eco11{position:relative;background:linear-gradient(#09090d,#0d0a26 38%,#0d0a26 62%,#0b0920);color:#f4f2ee;overflow:clip;container-type:inline-size}
+.e11{position:relative;width:min(100% - 2*var(--pad,24px),1180px);margin:0 auto;padding:clamp(72px,10vw,150px) 0 clamp(64px,9vw,130px)}
+.e11-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);align-items:start;--ah:clamp(92px,21cqw,280px)}
+.e11-node{display:grid;justify-items:center;text-align:center;gap:clamp(6px,.9cqw,12px)}
+.e11-art{position:relative;height:var(--ah);display:grid;place-items:center;margin-bottom:clamp(8px,1.6cqw,22px)}
+.e11-art img{display:block;height:var(--ah);width:auto;max-width:none;transition:scale .45s cubic-bezier(.3,1.5,.5,1)}
+.e11-stanley .e11-art img{filter:drop-shadow(0 22px 40px rgba(99,85,255,.3))}
+.e11-store .e11-art img{height:calc(var(--ah)*.62);filter:drop-shadow(0 16px 34px rgba(99,85,255,.45))}
+.e11-art img.hit{scale:1.06;transition-duration:.09s}
+.e11-node h3{margin:0;font-size:clamp(22px,5.4cqw,74px);line-height:1;text-transform:uppercase}
+.e11-node p{margin:0;font-size:clamp(13px,2.05cqw,28px);line-height:1.3;color:#eceaf6;text-wrap:balance}
+/* the line and the dot */
+.e11-mid{height:var(--ah);display:flex;align-items:center;padding:0 clamp(0px,1.2cqw,18px)}
+.e11-line{position:relative;flex:1;height:2px;border-radius:2px;--k:.5;
+  background:linear-gradient(90deg,rgba(124,112,255,0),rgba(124,112,255,.55) 16%,rgba(124,112,255,.55) 84%,rgba(124,112,255,0))}
+.e11-line::before{opacity:var(--o,1);content:"";position:absolute;top:-1px;bottom:-1px;left:calc(var(--k)*100%);width:34%;translate:-50% 0;border-radius:4px;
+  background:linear-gradient(90deg,rgba(190,182,255,0),rgba(190,182,255,.95),rgba(190,182,255,0))}
+.e11-dot{position:absolute;top:50%;left:calc(var(--k)*100%);--ds:clamp(14px,1.9cqw,26px);width:var(--ds);height:var(--ds);margin:calc(var(--ds)/-2) 0 0 calc(var(--ds)/-2);border-radius:50%;overflow:hidden;
+  background:#6355FF;box-shadow:0 0 0 max(1.5px,calc(var(--ds)*.08)) #fff,0 0 calc(var(--ds)*1.1) calc(var(--ds)*.3) rgba(124,112,255,.55),0 0 calc(var(--ds)*3.4) calc(var(--ds)*1) rgba(99,85,255,.26);
+  scale:var(--s,1);opacity:var(--o,1);will-change:left,opacity}
+/* the dot is a follower: a small profile picture (head and shoulders) */
+.e11-dot::before{content:"";position:absolute;left:50%;top:22%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:#fff}
+.e11-dot::after{content:"";position:absolute;left:50%;top:63%;width:72%;height:60%;margin-left:-36%;border-radius:50% 50% 0 0;background:#fff}
+/* dollar signs off the coin */
+.e11-art b{position:absolute;left:50%;top:50%;white-space:nowrap;padding:.34em .8em;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:clamp(11px,1.45cqw,20px);line-height:1.15;
+  color:#cfc9ff;background:rgba(124,112,255,.12);border:1px solid rgba(170,160,255,.34);text-shadow:0 0 14px rgba(124,112,255,.75);box-shadow:0 0 22px -6px rgba(124,112,255,.55);opacity:0;pointer-events:none;will-change:transform,opacity}
+@media(max-width:760px){
+ .e11-row{grid-template-columns:minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr);--ah:min(26cqw,17svh)}
+ .e11-node h3{font-size:6.4cqw}
+ .e11-node p{font-size:3.3cqw}
+}
+.p11{z-index:2;color:var(--bone)}
+#eco11-title{margin:0 auto;text-align:center;font-size:clamp(26px,min(4.1cqw,8svh),62px);line-height:1;text-transform:uppercase;text-wrap:balance}
+#eco11-title em{font-style:normal;color:#6355FF}
+.e11-kicker{margin:0;text-align:center;font-family:var(--font-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(26px,min(4.1cqw,8svh),62px);line-height:1;letter-spacing:0;color:#f4f2ee}
+.e11-row{margin-top:clamp(52px,8cqw,120px)}
+@media(max-width:760px){#eco11-title,.e11-kicker{font-size:8.2cqw}.e11-row{margin-top:16cqw}}
+/* proof: one number, written out in full, ticking upward like an odometer (the V7 treatment), on its own band of colour,
+   with "Made on Stan" under it. No glow and no shadow. */
+.p11{position:relative;background:#15122e;padding:clamp(26px,3.4vw,50px) 0 clamp(28px,3.6vw,54px)}
+.p11-one{position:relative;display:grid;justify-items:center;gap:clamp(4px,.6vw,10px);padding:0 var(--pad,24px)}
+.p11-big{margin:0;white-space:nowrap;font-size:clamp(38px,min(9.4vw,20vh),144px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.p11-cap{margin:clamp(4px,.8vw,12px) 0 0;display:flex;align-items:center;justify-content:center;gap:.32em;font-size:clamp(16px,2.2vw,34px);line-height:1;color:#f4f2ee}
+.p11-cap .d{font-size:1em;line-height:1;letter-spacing:.01em}
+.p11-wm{display:block;height:.9em;width:auto;color:#f4f2ee;translate:0 -.035em}
+.od{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+.od-i{display:block;will-change:transform}
+.od-i i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
+.od-s{display:inline-block;height:1em;line-height:1;vertical-align:top}

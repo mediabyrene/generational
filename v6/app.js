@@ -8,7 +8,6 @@
   function outExpo(p){return p>=1?1:1-Math.pow(2,-10*p)}
   function $(s,c){return (c||d).querySelector(s)}
   function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
-  function wide(){return innerWidth>900}
 
   /* ---- Fit: a line marked data-fit is sized to exactly fill its column ---- */
   function fit(){$$('[data-fit]').forEach(function(el){
@@ -106,58 +105,94 @@
   addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);mbtn.focus()}});
 
   /* ---- Everything that follows the scroll, in one frame loop ---- */
-  var store=$('#store'),feats=$$('.feat li',store),step=0,talk=-1;
-  var scopy=$('.store-copy'),stcopy=$('.stan-copy'),mark=$('.foot-mark'),markSvg=$('svg',mark);
-  function indicate(panel,i){
-    $$('.steps button',panel).forEach(function(b,k){b.setAttribute('aria-pressed',String(i===k))})
+  var store=$('#store'),feats=$$('.store-copy .pick',store),talk=-1;
+  var mark=$('.foot-mark'),markSvg=$('svg',mark);
+  function playTalk(i){talk=i;if(window.__stanleyPlay)window.__stanleyPlay(i)}
+  $$('.stan-copy .pick',store).forEach(function(b,i){b.addEventListener('click',function(){playTalk(i)})});
+  feats.forEach(function(b,i){b.addEventListener('click',function(){setStep(i+1)})});
+  var catalog=$('.st-scroll',store),cards=$$('.st-card',catalog),checkout=$('.sheet',store);
+  var storefront=$('.store2',store);
+  catalog.addEventListener('scroll',function(){
+    storefront.classList.toggle('scrolled',catalog.scrollTop>catalog.clientWidth*.45);
+  });
+  function setStep(n,open=n===4){
+    store.dataset.step=n;
+    checkout.inert=!open;
+    storefront.classList.toggle('checking-out',open);
+    feats.forEach(function(l,i){
+      l.setAttribute('aria-pressed',String(i===n-1));
+      cards[i].classList.toggle('selected',i===n-1);
+    });
+    var top=n===1?0:cards[n-1].offsetTop-catalog.clientWidth*(open ? .62 : .25);
+    catalog.scrollTo({top:top,behavior:motion?'smooth':'instant'});
   }
-  $$('.steps button',scopy).forEach(function(b,i){b.onclick=function(){setStep(i+1);}});
-  $$('.steps button',stcopy).forEach(function(b,i){b.onclick=function(){playTalk(i)}});
-  indicate(scopy,0);indicate(stcopy,0);
-  function playTalk(i){indicate(stcopy,i);talk=i;if(window.__stanleyPlay)window.__stanleyPlay(i)}
-  $$('.pick',store).forEach(function(b,i){b.addEventListener('click',function(){playTalk(i)})});
-  feats.forEach(function(l,i){
-    l.tabIndex=0;l.setAttribute('role','button');
-    function go(){setStep(i+1);}
-    l.addEventListener('click',go);
-    l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-  function setStep(n){if(n===step)return;step=n;indicate(scopy,n-1);store.dataset.step=n;feats.forEach(function(l,i){l.classList.toggle('on',i===n-1)});}
+  var buy=$('button.st-cta',catalog);
+  buy.onclick=function(){setStep(4)};
+  $('.st-close',checkout).onclick=function(){setStep(4,false);buy.focus({preventScroll:true})};
   setStep(1);
 
-  var jpin=$('.pin',store),jwrap=$('.jwrap',store),rig=$('.rig',store),dark=$('.stan-im',rig),jbg=$('.jbg',store);
-  function arrive(el){var r=el.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight*.78));return 1-Math.pow(1-p,3)}
-  (function(){var ph=$('.iphone.real',rig),first=ph.firstChild;
-    for(var i=1;i<=13;i++){var e=d.createElement('i');e.className='edge'+(i===13?' back':'');e.style.transform='translateZ('+(-i*2.1).toFixed(1)+'px)';ph.insertBefore(e,first)}})();
-  var phoneScale=1;
-  function fitPhone(){
-    if(wide()){rig.style.removeProperty('top');phoneScale=1;return}
-    var side=matchMedia('(max-height:520px) and (orientation:landscape)').matches;
-    var h=jpin.clientHeight;
-    var start=side?74:Math.max(scopy.offsetTop+scopy.offsetHeight,stcopy.offsetTop+stcopy.offsetHeight)+16;
-    var space=Math.max(0,h-start-16);
-    rig.style.top=(start+space/2)+'px';
-    phoneScale=Math.min(1,space/620,innerWidth/330);
+  var chatPhone=$('#stanley .rig'),shopPhone=$('#sell .rig'),path=$('.phone-path',store);
+  var dots=Array.from({length:19},function(_,i){
+    var dot=document.createElement('i');
+    dot.style.top=(100*i/18)+'%';
+    path.appendChild(dot);
+    return dot;
+  });
+  var lastLight=-1;
+  function alignPath(){
+    var bounds=store.getBoundingClientRect(),start=chatPhone.getBoundingClientRect(),end=shopPhone.getBoundingClientRect();
+    path.style.left=(start.left+start.width/2-bounds.left)+'px';
+    path.style.top=(start.bottom-bounds.top)+'px';
+    path.style.height=Math.max(0,end.top-start.bottom)+'px';
   }
-  var phoneSizer=new ResizeObserver(fitPhone);
-  [scopy,stcopy,jpin].forEach(function(el){phoneSizer.observe(el)});
-  addEventListener('resize',fitPhone);fitPhone();
+  var layoutObserver=new ResizeObserver(alignPath);
+  [store,chatPhone,shopPhone,$('#stanley'),$('#sell')].forEach(function(el){layoutObserver.observe(el)});
+  alignPath();
+  // Only let a new gesture enter the Store when the entire device is visible.
+  var bar=$('.bar',nav),pageWheelUntil=0;
+  function phoneVisible(){
+    var phone=shopPhone.getBoundingClientRect(),view=window.visualViewport;
+    var top=view?view.offsetTop:0,left=view?view.offsetLeft:0;
+    if(phone.top<top || phone.bottom>top+(view?view.height:innerHeight) ||
+       phone.left<left || phone.right>left+(view?view.width:innerWidth))return false;
+    var header=bar.getBoundingClientRect();
+    return phone.top>=header.bottom || phone.left>=header.right || phone.right<=header.left;
+  }
+  function allowCatalog(enabled){
+    catalog.toggleAttribute('data-lenis-prevent-wheel',enabled);
+  }
+  // Let the page finish a wheel or trackpad gesture, including its momentum.
+  // At either end of the catalog, hand the same gesture back to the page.
+  addEventListener('wheel',function(e){
+    if(!e.deltaY || e.ctrlKey)return;
+    var now=performance.now(),inside=catalog.contains(e.target);
+    var page=!inside || now<pageWheelUntil || !phoneVisible() ||
+      (e.deltaY<0 ? catalog.scrollTop<=0 : catalog.scrollTop+catalog.clientHeight>=catalog.scrollHeight-1);
+    pageWheelUntil=page?now+180:0;
+    if(inside)allowCatalog(!page);
+  },{capture:true,passive:true});
   function updateDevice(vh){
     var rect=store.getBoundingClientRect();
-    if(rect.top>vh||rect.bottom<0)return;
-    var w=wide(),progress=cl(-rect.top/Math.max(1,rect.height-jpin.clientHeight));
-    var t=cl((progress-.30)/.40),te=t*t*(3-2*t),swing=Math.sin(Math.PI*t),sp=cl(progress/.30);
-    var t1=motion?1-arrive(jpin):0,dx=w?(.27-.54*te)*jwrap.clientWidth:0;
-    var ry=motion?(1-te)*(.5-sp)*-24+swing*-44+te*8:0;
-    rig.style.setProperty('--gl',ry.toFixed(2));
-    rig.style.transform='translate(-50%,-50%) translate3d('+dx.toFixed(1)+'px,'+(t1*14).toFixed(2)+'vh,0) rotateX('+(t1*44).toFixed(2)+'deg) rotateZ('+(t1*-13).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+((1+t1*.2-swing*.07)*phoneScale).toFixed(4)+')';
-    jbg.style.opacity=te;
-    scopy.style.opacity=cl(1-t*2.6);
-    stcopy.style.opacity=cl((t-.6)/.4);
-    dark.style.opacity=cl((t-.46)/.08);
-    scopy.inert=t>.5;stcopy.inert=dark.inert=t<=.5;
-    store.classList.toggle('is-b',t>.5);
-    if(talk===0&&t<.35)talk=-1;
-    if(talk<0&&t>.55)playTalk(0);
+    var visible=rect.top<=vh && rect.bottom>=0;
+    allowCatalog(visible && performance.now()>=pageWheelUntil && phoneVisible());
+    if(!visible)return;
+    if(talk<0 && chatPhone.getBoundingClientRect().top<vh*.8)playTalk(0);
+    if(!motion)return;
+    var line=path.getBoundingClientRect();
+    // Study 01: a white point leads a wave of light along the phone gap.
+    var progress=cl((vh*.72-line.top)/(line.height+vh*.44));
+    var light=progress*progress*(3-2*progress);
+    if(light===lastLight)return;
+    lastLight=light;
+    path.style.setProperty('--head',light*100+'%');
+    path.style.setProperty('--shine',Math.sin(Math.PI*light));
+    dots.forEach(function(dot,i){
+      var distance=i/18-light, glow=Math.exp(-distance*distance*120);
+      var fade=cl(.6-distance*8);
+      dot.style.transform='scale('+(.34+.6*glow)+')';
+      dot.style.opacity=.3+.7*fade*fade*(3-2*fade);
+      dot.classList.toggle('lit',distance<0);
+    });
   }
   function loop(now){
     requestAnimationFrame(loop);
