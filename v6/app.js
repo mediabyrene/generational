@@ -121,14 +121,17 @@
     storefront.classList.toggle('checking-out',open);
     feats.forEach(function(l,i){
       l.setAttribute('aria-pressed',String(i===n-1));
-      cards[i].classList.toggle('selected',i===n-1);
     });
-    var top=n===1?0:cards[n-1].offsetTop-catalog.clientWidth*(open ? .62 : .25);
+    var selected = n===4 ? 1 : n-1;
+    cards.forEach(function(card,i){
+      card.classList.toggle('selected',i===selected);
+    });
+    var top=n===1?0:cards[selected].offsetTop-catalog.clientWidth*(open ? .62 : .25);
     catalog.scrollTo({top:top,behavior:motion?'smooth':'instant'});
   }
   var buy=$('button.st-cta',catalog);
   buy.onclick=function(){setStep(4)};
-  $('.st-close',checkout).onclick=function(){setStep(4,false);buy.focus({preventScroll:true})};
+  $('.st-close',checkout).onclick=function(){setStep(2);buy.focus({preventScroll:true})};
   setStep(1);
 
   var chatPhone=$('#stanley .rig'),shopPhone=$('#sell .rig'),path=$('.phone-path',store);
