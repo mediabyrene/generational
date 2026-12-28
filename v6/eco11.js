@@ -38,32 +38,60 @@
   new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){prev=0;raf=requestAnimationFrame(frame)}},{threshold:.15}).observe(sec);
 })();
 
-/* proof number: an odometer, as in V7. Every two or three seconds it jumps up by a few thousand dollars; the digits
-   that change roll together and land together. What it shows is NOT a live figure: it starts a little above $825,000,000
-   (the offset depends only on the time of day) and the jumps are for show. Replace with real data before launch. */
-(function(){
-  var el=document.getElementById('p11-gmv');if(!el)return;
-  var STEPS=4,v=Math.floor(825e6+(Date.now()/1000%86400)*10),cols=[],on=false,next=0;   /* always reads $825,xxx,xxx */
-  function fmt(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  var txt='$'+fmt(v);el.textContent='';
-  for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);
-    if(ch<'0'||ch>'9'){var sp=document.createElement('span');sp.className='od-s';sp.textContent=ch;el.appendChild(sp);continue}
-    var col=document.createElement('span'),strip=document.createElement('span');col.className='od';strip.className='od-i';
-    for(var k=0;k<=STEPS;k++){var c=document.createElement('i');c.textContent=ch;strip.appendChild(c)}
-    col.appendChild(strip);el.appendChild(col);cols.push({strip:strip,d:+ch})}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
-  function roll(nv){
-    var ds=String(nv),moved=[];if(ds.length!==cols.length)return;
-    for(var i=0;i<ds.length;i++){var o=cols[i],n=+ds.charAt(i);if(n===o.d)continue;
-      var cells=o.strip.children;cells[0].textContent=o.d;cells[STEPS].textContent=n;
-      for(var k=1;k<STEPS;k++)cells[k].textContent=(o.d+k*3+i)%10;
-      o.strip.style.transition='none';o.strip.style.transform='translateY(0)';o.d=n;moved.push(o)}
-    v=nv;if(!moved.length)return;void el.offsetWidth;
-    moved.forEach(function(o){o.strip.style.transition='transform 640ms cubic-bezier(.3,.7,.2,1)';o.strip.style.transform='translateY(-'+STEPS+'em)'});
-  }
-  new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:.2}).observe(el);
-  (function loop(){var now=performance.now();
-    if(on&&!document.hidden&&now>=next){if(next)roll(v+Math.round(1000+Math.random()*3800));next=now+1500+Math.random()*1300}
-    setTimeout(loop,120)})();
+// Roll once on entry. The HTML milestone is also the accessible, static fallback.
+(function () {
+  const el = document.getElementById('p11-gmv');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!el || reduced.matches || !window.IntersectionObserver) return;
+  const target = el.textContent;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (reduced.matches) return;
+    const reels = [];
+    const fragment = document.createDocumentFragment();
+    for (const ch of target) {
+      const cell = document.createElement('span');
+      cell.setAttribute('aria-hidden', 'true');
+      fragment.append(cell);
+      if (!/\d/.test(ch)) {
+        cell.className = 'od-s';
+        cell.textContent = ch;
+        continue;
+      }
+      cell.className = 'od';
+      const strip = document.createElement('span');
+      strip.className = 'od-i';
+      const steps = 13 + reels.length;
+      for (let i = 0; i <= steps; i++) {
+        const digit = document.createElement('i');
+        digit.textContent = (Number(ch) + i - steps + 30) % 10;
+        strip.append(digit);
+      }
+      cell.append(strip);
+      reels.push({ strip, steps });
+    }
+    el.replaceChildren(fragment);
+    const start = performance.now();
+    let progress = 0;
+    function tick(now) {
+      const rect = el.getBoundingClientRect();
+      // Reach the final value at viewport center, or finish if scrolling pauses.
+      const scroll = (innerHeight - rect.top) / ((innerHeight + rect.height) / 2);
+      const elapsed = now - start;
+      progress = Math.max(progress, Math.min(scroll, elapsed / 540), elapsed / 1550);
+      if (progress >= 1 || reduced.matches || rect.bottom < 0) {
+        el.textContent = target;
+        return;
+      }
+      reels.forEach(({ strip, steps }, index) => {
+        const t = Math.min(1, progress / (0.72 + index * 0.035));
+        const eased = 1 - (1 - t) ** 2;
+        strip.style.transform = 'translate3d(0,' + (-steps * eased) + 'em,0)';
+      });
+      requestAnimationFrame(tick);
+    }
+    tick(start);
+  });
+  observer.observe(el);
 })();
-
