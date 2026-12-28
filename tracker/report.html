@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Stan.com · Traffic & conversion</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6fa;color:#191832;font:15px system-ui;margin:auto;padding:4vw;max-width:1350px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.05em;margin:8px 0}h2{font-size:18px;margin:0 0 12px}small,p{color:#67677e;line-height:1.6}strong{color:#6355ff}select,button{padding:11px 16px;border:1px solid #dedee9;background:white;border-radius:12px;font:inherit}button{background:#5544de;color:white;cursor:pointer}section{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:16px 0}article{border:1px solid #e6e6ef;background:white;border-radius:18px;padding:20px;overflow:auto}b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:8px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-top:1px solid #eeeef5;padding:11px 5px;white-space:nowrap}td:first-child,th:first-child{text-align:left}#groups{grid-template-columns:1fr 1fr}i{display:block;height:4px;border-radius:2px;background:#7769fb;margin-top:6px}#warning{color:#963836}@media(max-width:850px){section{grid-template-columns:1fr 1fr}#groups{grid-template-columns:1fr}article{padding:14px}b{font-size:23px}}
+</style>
+<header><div><strong>Stan.com &nbsp; / &nbsp; Analytics</strong><h1>Traffic & conversion</h1></div><nav><select id="period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select><button id="exporter">Export daily CSV</button></nav></header>
+<small id="updated">Fetching private metrics…</small><p id="warning"></p>
+<section id="cards"></section>
+<article><h2>Daily performance</h2><div id="daily"></div></article>
+<section id="groups"></section>
+<p>Tracking began December 28, 2026. Times are Eastern. Visitors are estimated by browser, with a 30-day rolling identifier. Sessions reset after 30 minutes of inactivity. Average duration spans the first and last recorded events. Visible time sums foreground time across pages, so overlapping tabs can add time. Short visits and blocked events may be undercounted.</p>
+<p>CTA rate is the share of sessions with a registration click. Engaged sessions include 10+ visible seconds, multiple pages or a registration click. Scroll depth counts sessions reaching each percentage on any page. Traffic source uses the first referrer. Signups require confirmed Stan Store data for every date in the range. A dash means unavailable.</p>
+<script>
+let data,csv;
+const el=id=>document.getElementById(id),fmt=x=>x==null?'—':x.toLocaleString(),pct=(x,n)=>n?(100*x/n).toFixed(1)+'%':'—',dur=x=>x==null?'—':Math.floor(Math.round(x)/60)+'m '+Math.round(x)%60+'s';
+function render(){
+ if(!data)return;
+ const r=data[el('period').value],n=r.sessions;
+ el('updated').textContent=r.from+' – '+r.today+' · Updated '+new Date(r.updated).toLocaleTimeString()+' · Refreshes every 5 minutes';
+ el('warning').textContent=r.signups==null?'Completed signups unavailable for this range. Clicks are counted separately.':'';
+ el('cards').innerHTML=[['Page views',fmt(r.views)],['Unique browsers',fmt(r.visitors)],['Sessions',fmt(n)],['Confirmed signups',fmt(r.signups)],['Signup CTA clicks',fmt(r.count)],['Sessions with CTA clicks',fmt(r.clickSessions)],['CTA rate',pct(r.clickSessions,n)],['Engagement rate',pct(r.engaged,n)],['Avg. session duration',dur(r.elapsed)],['Avg. visible time',dur(r.visible)],['Pages per session',n?(r.views/n).toFixed(2):'—'],['Bounce rate',pct(n-r.engaged,n)]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('');
+ const rows=[['Date','Views','Daily visitors','Sessions','CTA clicks','Signups'],...Object.entries(r.daily).reverse().map(([k,v])=>[k,v.views,v.visitors,v.sessions,v.clicks,v.signups])];
+ csv=rows.map(row=>row.join(',')).join('\n');
+ el('daily').innerHTML='<table>'+rows.map((row,j)=>'<tr>'+row.map(v=>j?'<td>'+fmt(v)+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'+(rows.length===1?'<p>No measured visits yet.</p>':'');
+ el('groups').innerHTML=[['Signup clicks by placement',r.clicks],['Other interactions',r.actions],['Sessions by source',r.sources],['Sessions by device',r.devices],['Page views',r.paths],['Scroll depth · sessions',r.depths]].map(([k,o])=>'<article><h2>'+k+'</h2><table>'+(Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([label,v])=>'<tr><td>'+label.replaceAll('_',' ')+(o===r.depths?'%':'')+'<i style="width:'+100*v/Math.max(1,...Object.values(o))+'%"></i></td><td>'+fmt(v)+'</td></tr>').join('')||'<tr><td>No events yet</td></tr>')+'</table></article>').join('');
+}
+el('period').onchange=render;el('exporter').onclick=()=>{if(!csv)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='stan-traffic.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+async function refresh(){try{data=await (await fetch('/report')).json();render()}catch{el('warning').textContent='Refresh failed. Reopen the launcher to reconnect to Vercel.'}}
+refresh();setInterval(refresh,300000)
+</script>
