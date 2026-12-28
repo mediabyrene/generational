@@ -1,8 +1,7 @@
 /* app.js starts the first conversation on entry. The feature tabs play or replay a demo. */
 (function(){
   var TALKS=[
-    [{st:'Hey John, here’s your carousel on leaving your job to build Stan.',at:700,typing:0},
-     {carousel:true,at:1950},
+    [{st:'Hey John, here’s your carousel on leaving your job to build Stan.',at:700,typing:0,withAlbum:true},
      {st:"Want any changes? Send me a voice note.",at:4050,typing:3350},
      {voice:'0:05',transcript:'Cut the last quote. Let’s end on my growth story.',at:6600},
      {st:'Done. I cut the quote and made your growth story the final slide.',typing:8850,at:10400},
@@ -19,7 +18,6 @@
     if(revised){
       album.querySelector('.im-page:last-child').remove();
       album.querySelector('.im-dots i:last-child').remove();
-      album.querySelector('.im-photo__label').lastChild.textContent=' 6 Photos';
     }
     var button=album.querySelector('button'),pages=album.querySelectorAll('.im-page');
     var dots=album.querySelectorAll('.im-dots i'),index=0,startX=null;
@@ -88,14 +86,15 @@
       thread.appendChild(stamp);
     }
     // Move the whole thread by the new row's layout height, independent of the phone's 3D scale.
-    function incoming(el){
+    function incoming(el,album){
       var before=thread.offsetHeight;
       if(typing){typing.remove();typing=null}
       el.classList.add('im-row--anim');thread.appendChild(el);
+      if(album){album.classList.add('im-row--anim');thread.appendChild(album)}
       latest();
       var rise=thread.offsetHeight-before;
       if(rise>0)thread.animate([{transform:'translateY('+rise+'px)'},{transform:'none'}],
-        {duration:el.classList.contains('im-row--album')?520:350,easing:'cubic-bezier(.18,.85,.3,1)'});
+        {duration:album||el.classList.contains('im-row--album')?520:350,easing:'cubic-bezier(.18,.85,.3,1)'});
     }
     function showTyping(){
       var indicator=document.createElement('div');
@@ -105,15 +104,15 @@
       incoming(indicator);typing=indicator;
     }
     T.forEach(function(m,n){
-      var next=T[n+1],tail=!next||mine(next)!==mine(m)||next.img||next.carousel;
-      if(instant||motion.matches){thread.appendChild(row(m,tail));latest();return}
+      var next=T[n+1],tail=m.withAlbum||!next||mine(next)!==mine(m)||next.img||next.carousel;
+      if(instant||motion.matches){thread.appendChild(row(m,tail));if(m.withAlbum)thread.appendChild(row({carousel:true}));latest();return}
       if(m.at!=null){
         if(m.typing!=null)timers.push(setTimeout(showTyping,m.typing));
         at=m.at;
       }else if(!mine(m)&&n&&mine(T[n-1])){
         timers.push(setTimeout(showTyping,at+350));at+=1300;
       }else at+=n?700:150;
-      timers.push(setTimeout(function(){incoming(row(m,tail))},at));
+      timers.push(setTimeout(function(){incoming(row(m,tail),m.withAlbum&&row({carousel:true}))},at));
     });
   }
   motion.addEventListener('change',function(){if(motion.matches&&thread.childElementCount)play(cur)});
