@@ -1,5 +1,5 @@
 /* Use the full color masters as supplied. */
-.h8-ph[data-i="1"]{--photo:url(photos/hero/StanFounders9670.jpg);--focus:50%;--y:24%;background:#09090b}
+.h8-ph[data-i="1"]{--photo:url(photos/hero/founders-clean.svg);--focus:50%;--y:24%;background:#09090b}
 .h8-ph[data-i="0"]{--photo:url(photos/hero/joel-original.png);--focus:54%;--y:38%}
 .h8-ph[data-i="5"]{--photo:url(photos/hero/Stan_Hero_Abigail_Peugh_4K.png);--focus:72%}
 .h8-ph[data-i="3"]{--photo:url(photos/hero/hero_image_1.png);--focus:83%}
@@ -9,8 +9,18 @@
  left:0;translate:none;filter:none;background:var(--photo) var(--focus) var(--y,45%)/cover;mask-image:none
 }
 @media(min-width:901px){
- #h8-ring .h8-ph:is([data-i="5"],[data-i="6"]) .portrait{left:12%;background-position:45% var(--y,45%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
- #h8-ring .h8-ph::after{background:linear-gradient(90deg,#08080bd9,rgba(8,8,11,.62) 34%,transparent 68%),linear-gradient(#0007,transparent 24% 70%,#0a0818)}
+ #h8-ring .h8-ph:is([data-i="5"],[data-i="6"]) .portrait{left:12%;background-position:45% var(--y,45%);mask-image:none}
+ /* Full left fade shared by every desktop slide. */
+ /* Extend cropped portraits into Sarah's charcoal backdrop before the shared fade. */
+ #h8-ring .h8-ph{background:linear-gradient(90deg,#101013,#18181c 15%,#212127 25%,#2b2b33 35%,#33333e 45%,#393946 60%)}
+ #h8-ring .h8-ph[data-i="2"]::before{display:none}
+ @media(max-aspect-ratio:5/4){
+  #h8-ring .h8-ph{background:linear-gradient(90deg,#25252b,#303039 25%,#464650 35%,#393943 45%,#343440 60%)}
+ }
+ #h8-ring .h8-ph::after{
+  background:linear-gradient(90deg,#08080bd9,rgba(8,8,11,.62) 34%,transparent 68%),
+             linear-gradient(#0007,transparent 24% 70%,#0a0818)
+ }
 }
 @media(max-width:900px){
  #h8-ring .h8-ph .portrait{mask-image:linear-gradient(transparent,#000 19%)}
@@ -63,13 +73,20 @@
 .im-stack .im-dots{inset:auto auto .55em 50%;transform:translateX(-50%);background:#14121c66;border-radius:2em;padding:.32em .5em}
 /* Keep the founders together through the desktop and mobile crops. */
 #h8-ring .h8-ph[data-i="1"] .portrait{filter:grayscale(1)}
-#h8-ring .h8-ph[data-i="1"]::before{display:block;z-index:1;filter:none;opacity:1;background:radial-gradient(ellipse 21% 50% at 97% 47%,#674aff80,transparent 80%);mix-blend-mode:screen}
 @media(min-width:901px){
- #h8-ring .h8-ph[data-i="1"] .portrait{left:42%;right:-5%;mask-image:linear-gradient(90deg,transparent,#000 38%),linear-gradient(125deg,transparent 13%,#000 32%);mask-composite:intersect}
+ #h8-ring .h8-ph[data-i="1"] .portrait{left:42%;right:-5%}
+ /* Align the mask at 42% of the frame without moving the underlying photos. */
+ #h8-ring .h8-ph[data-i="5"] .portrait{mask-size:71.59091% 100%;mask-position:120% 0}
+ #h8-ring .h8-ph[data-i="0"] .portrait{mask-size:100% 100%;mask-position:5vw 0}
+ #h8-ring .h8-ph[data-i="2"] .portrait{mask-size:103.27869% 100%;mask-position:50% 0}
+ #h8-ring .h8-ph:is([data-i="1"],[data-i="5"],[data-i="0"],[data-i="2"]) .portrait{
+  mask-repeat:no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#0001 9%,#0004 16%,#000a 26%,#000 38%),linear-gradient(125deg,transparent 13%,#000 32%);
+  mask-composite:intersect
+ }
 }
 @media(max-width:900px){
  #h8-ring .h8-ph[data-i="1"] .portrait{left:-18%;right:-11%}
- #h8-ring .h8-ph[data-i="1"]::before{background:radial-gradient(ellipse 31% 26% at 96% 68%,#674aff90,transparent 85%)}
 }
 #store .st-top .av{object-position:50% 16%}
 .p8n{background:#15122e}
@@ -96,7 +113,7 @@
 #h8-ring .h8-ph[data-i="0"] .portrait{filter:grayscale(1)}
 @media(min-width:901px){
  #h8-ring .h8-ph[data-i="0"] .portrait{
-  left:37%;mask-image:linear-gradient(to right,transparent,#000 42%);
+  left:37%;
  }
 }
 
@@ -160,3 +177,58 @@ main{--journey-bg:#090910}
  background-image:linear-gradient(var(--journey-bg),#090910ed 6%,#09091080 21%,#09091012 36%,transparent 42%),linear-gradient(transparent 73%,var(--ink) 99%),url(ecosystem-sky.webp)
 }
 #store + .cta::after{mask-image:linear-gradient(rgba(0,0,0,.606) 0%,#000 40% 72%,transparent 99%)}
+
+#h8-ring .h8-ph[data-i="2"]{--photo:url(photos/hero/gary-purple.svg?v=full2)}
+#h8-ring .h8-ph[data-i="2"] .portrait{filter:none}
+#h8-ring .h8-ph[data-i="1"]::before{display:block;z-index:1;filter:none;opacity:1;background:radial-gradient(ellipse 21% 50% at 97% 47%,#674affa3,transparent 80%);mix-blend-mode:screen}
+@media(max-width:900px){
+ #h8-ring .h8-ph[data-i="1"]::before{background:radial-gradient(ellipse 31% 26% at 96% 68%,#674affb0,transparent 85%)}
+}
+
+/* Match the status area to the camera cutout in the shared device frame. */
+#store .iphone .im-statusbar{
+ height:15.4cqw;padding:0 7cqw;display:grid;grid-template-columns:1fr 1fr;
+ font:600 4.1cqw/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+#store .im-statusbar__time{font-size:1em;letter-spacing:-.025em;text-align:left;min-width:0;width:22cqw}
+#store .im-statusbar__right{justify-self:end}
+.ios-levels{width:19.4cqw;height:auto}
+#store .stan-im .im-header{top:14.3cqw;padding:0.5cqw 3.6cqw 0}
+#store .stan-im .im-contact{margin-top:.12em}
+#store .stan-im .im-gbtn,#store .stan-im .im-plusbtn,#store .stan-im .im-namepill{
+ background:linear-gradient(160deg,#fffffff5,#f5f5faab);border:.5px solid #22223812;
+ box-shadow:inset 0 1px 1px #fff,0 .16em .52em #18183214;
+ backdrop-filter:blur(12px) saturate(155%);color:#16161b
+}
+#store .stan-im .im-field{height:2.45em;background:#ffffffc9;border-color:#3c3c432e;box-shadow:inset 0 1px 2px #00000006,0 1px 4px #00000008}
+#store .stan-im .im-field__ph{color:#8e8e93}
+#store .stan-im .im-inputbar{padding-bottom:2.05em}
+#store .store2 .im-statusbar{background:linear-gradient(#000b,#0005 55%,transparent)}
+#store[data-step] .store2 .st-card{border-radius:3.5cqw;box-shadow:inset 0 1px #ffffff12}
+#store .store2 .st-cta{border-radius:2.6cqw;box-shadow:inset 0 1px #ffffff32,0 1px 3px #0002}
+
+.pick .mobile-label{display:none}
+@media(max-width:900px){
+ #store .chapter .jcopy .picks{
+  position:relative;width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;align-items:stretch;padding:0;background:none;
+  box-shadow:inset 0 -1px #ffffff38;margin-bottom:3.4rem
+ }
+ #store .chapter .jcopy .picks .pick{
+  position:static;justify-content:center;min-height:44px;padding:0;overflow:visible;
+  background:transparent;color:#bbb8ca;border-radius:0;transition:color .18s,box-shadow .18s
+ }
+ #store .chapter .jcopy .picks .pick::before{display:none}
+ #store .chapter .jcopy .picks .pick:is([aria-selected=true],[aria-pressed=true]){background:transparent;color:white;box-shadow:inset 0 -2px #6355ff}
+ .pick .mobile-label{display:block;font:600 clamp(12px,3.4vw,15px)/1.2 var(--font-body)}
+ #store .chapter .jcopy .picks .pick b{position:absolute;top:calc(100% + 12px);left:0;width:100%;text-align:center;opacity:0;pointer-events:none;line-height:1.3;font-size:15px}
+ #store .chapter .jcopy .picks .pick:is([aria-selected=true],[aria-pressed=true]) b{opacity:1}
+}
+
+/* Match the square camera artwork to the original portrait's cover crop. */
+#h8-ring .h8-ph[data-i="0"]::before{
+ display:block;z-index:1;pointer-events:none;filter:none;opacity:1;
+ mask-image:linear-gradient(90deg,transparent,#0002 7%,#000a 16%,#000 25%);background:url(photos/hero/joel-light.svg) var(--focus) var(--y)/cover no-repeat
+}
+@media(min-width:901px){#h8-ring .h8-ph[data-i="0"]::before{left:37%}}
+@media(max-width:900px) and (min-height:521px){#h8-ring .h8-ph[data-i="0"]::before{top:var(--photo-top,37%)}}

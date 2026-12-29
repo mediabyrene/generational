@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+<defs>
+<radialGradient id="halo"><stop stop-color="#b3a0ff" stop-opacity=".65"/><stop offset=".42" stop-color="#785aff" stop-opacity=".32"/><stop offset="1" stop-color="#6355ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="light"><stop stop-color="#6355ff" stop-opacity="0"/><stop offset=".4" stop-color="#6355ff" stop-opacity=".12"/><stop offset=".82" stop-color="#7754ff" stop-opacity=".5"/><stop offset="1" stop-color="#ab93ff" stop-opacity=".85"/></linearGradient>
+<filter id="soft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="19"/></filter>
+<filter id="edge" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<g transform="translate(411 437) rotate(21)">
+<path d="M-410 -152 Q-152 -74 0 -29 L0 29 Q-152 74 -410 152Z" fill="url(#light)" filter="url(#soft)"/>
+<ellipse cx="-65" rx="218" ry="93" fill="url(#halo)" opacity=".56"/>
+<ellipse cx="-9" rx="48" ry="53" fill="url(#halo)"/>
+<path d="M-2 -30 Q-9 0 -2 30" fill="none" stroke="#e0d6ff" stroke-width="6" opacity=".86" filter="url(#edge)"/>
+</g></svg>
