@@ -1,6 +1,6 @@
 /* Use the full color masters as supplied. */
 .h8-ph[data-i="1"]{--photo:url(photos/hero/founders-clean.svg);--focus:50%;--y:24%;background:#09090b}
-.h8-ph[data-i="0"]{--photo:url(photos/hero/joel-original.png);--focus:54%;--y:38%}
+.h8-ph[data-i="0"]{--photo:url(photos/hero/joel-glow.png);--focus:68%;--y:38%}
 .h8-ph[data-i="5"]{--photo:url(photos/hero/Stan_Hero_Abigail_Peugh_4K.png);--focus:72%}
 .h8-ph[data-i="3"]{--photo:url(photos/hero/hero_image_1.png);--focus:83%}
 .h8-ph[data-i="6"]{--photo:url(photos/hero/Stan_Hero_Maggie_Sellers_4K.png);--focus:70%;--y:25%}
@@ -77,9 +77,8 @@
  #h8-ring .h8-ph[data-i="1"] .portrait{left:42%;right:-5%}
  /* Align the mask at 42% of the frame without moving the underlying photos. */
  #h8-ring .h8-ph[data-i="5"] .portrait{mask-size:71.59091% 100%;mask-position:120% 0}
- #h8-ring .h8-ph[data-i="0"] .portrait{mask-size:100% 100%;mask-position:5vw 0}
  #h8-ring .h8-ph[data-i="2"] .portrait{mask-size:103.27869% 100%;mask-position:50% 0}
- #h8-ring .h8-ph:is([data-i="1"],[data-i="5"],[data-i="0"],[data-i="2"]) .portrait{
+ #h8-ring .h8-ph:is([data-i="1"],[data-i="5"],[data-i="2"]) .portrait{
   mask-repeat:no-repeat;
   mask-image:linear-gradient(90deg,transparent,#0001 9%,#0004 16%,#000a 26%,#000 38%),linear-gradient(125deg,transparent 13%,#000 32%);
   mask-composite:intersect
@@ -110,11 +109,12 @@
 .im-draft .im-voice__wave i{width:.13em;min-width:1px}
 #store .store2{isolation:isolate}
 
-#h8-ring .h8-ph[data-i="0"] .portrait{filter:grayscale(1)}
+/* Joel's supplied artwork already includes the glow and desktop fade. */
 @media(min-width:901px){
- #h8-ring .h8-ph[data-i="0"] .portrait{
-  left:37%;
- }
+ #h8-ring .h8-ph[data-i="0"]::after{background:none}
+}
+@media(max-width:900px){
+ #h8-ring .h8-ph[data-i="0"]{--focus:73%}
 }
 
 /* Two independent product demos share the same phone column. */
@@ -224,11 +224,3 @@ main{--journey-bg:#090910}
  #store .chapter .jcopy .picks .pick b{position:absolute;top:calc(100% + 12px);left:0;width:100%;text-align:center;opacity:0;pointer-events:none;line-height:1.3;font-size:15px}
  #store .chapter .jcopy .picks .pick:is([aria-selected=true],[aria-pressed=true]) b{opacity:1}
 }
-
-/* Match the square camera artwork to the original portrait's cover crop. */
-#h8-ring .h8-ph[data-i="0"]::before{
- display:block;z-index:1;pointer-events:none;filter:none;opacity:1;
- mask-image:linear-gradient(90deg,transparent,#0002 7%,#000a 16%,#000 25%);background:url(photos/hero/joel-light.svg) var(--focus) var(--y)/cover no-repeat
-}
-@media(min-width:901px){#h8-ring .h8-ph[data-i="0"]::before{left:37%}}
-@media(max-width:900px) and (min-height:521px){#h8-ring .h8-ph[data-i="0"]::before{top:var(--photo-top,37%)}}
