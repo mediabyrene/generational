@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="og:description" content="Stan's mission: we came from nothing, and built a new dream for people who bet on themselves.">
 <meta name="description" content="Stan's mission: we came from nothing, and built a new dream for people who bet on themselves.">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=stan">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=stan">
 <link rel="stylesheet" href="fonts.css?v=1797206012">
@@ -64,6 +64,26 @@ body::after{display:none}
 </style>
 <link rel="stylesheet" href="atelier.css">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+.nav:not(.pill) .bar,.nav:not(.pill) .link{color:#13111b}
+.nav:not(.pill) .logo{filter:brightness(0)}
+.nav:not(.pill) .menu-btn{background:#171526;color:white}
+html,body,.ms,.letter,.ms-photo,.ms-foot{background:#fff;color:#13111b}
+.ms-photo{height:clamp(440px,82svh,900px);min-height:0}
+.ms-photo img{filter:none;object-position:50% 100%;mask-image:linear-gradient(#000 66%,#0009 82%,rgba(0,0,0,.16) 93%,transparent)}
+.ms-photo:before,.letter:before{display:none}
+.ms-photo:after{height:22%;background:linear-gradient(#ffffff80,transparent)}
+.ms-top{height:auto;margin-top:max(-8svh,-80px)}
+.ms-top h1{position:relative;bottom:auto;color:#13111b}
+.ms-top h1 em{color:#6355ff}
+.ms .ms-col .w{color:#13111b!important}
+.ms .ms-col .ms-end .w,.ms .ms-kicker{color:#5541e5!important}
+.ms .ms-who span,.ms .byline figcaption span{color:#565160!important}
+.ms-sig img{filter:none}
+.ms-sign,.ms-foot{border-color:#19152930}
+.ms-foot .wrap,.ms-foot a{color:#363345}
+@media(max-width:760px){.ms-photo{height:max(300px,84vw)}.ms-top{margin-top:-26px}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -96,7 +116,7 @@ body::after{display:none}
   <a class="d" href="https://admin.stan.store/register?utm_source=stan.com&amp;utm_medium=referral&amp;utm_content=mission_menu">Start free</a>
 </div>
 
-<div class="ms-photo"><img src="photos/mission.jpg" alt="Two people smiling, arms round each other, on a beachfront terrace at sunset" width="2000" height="1333"></div>
+<div class="ms-photo"><img src="photos/mission-team.jpg" alt="The Stan team gathered on the beach" width="2400" height="1600"></div>
 <main class="ms">
   <section class="ms-top" aria-labelledby="ms-top-h">
     <h1 id="ms-top-h"><span class="ln">We exist to help <em>anyone</em></span> <span class="ln">live life on their own terms.</span></h1>
