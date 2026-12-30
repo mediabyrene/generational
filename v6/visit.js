@@ -70,7 +70,7 @@
     }else if(url.hostname==='getstanley.ai')send('stanley_link');
     else if(url.hostname==='stan.store')send('store_link');
     else if(url.pathname.endsWith('mission.html'))send('mission_link');
-    else if(url.hash==='#contact')send('contact');
+    else if(url.href==='mailto:friends@stanwith.me')send('contact');
     else if(url.hostname==='admin.stan.store')send('login');
   }
   document.addEventListener('click',click,true);
