@@ -44,8 +44,8 @@
 #store .st-row{gap:3cqw;align-items:flex-start}
 #store .st-row>div{gap:1.25cqw}
 #store .th{width:18cqw;height:18cqw;border-radius:1.4cqw;background:var(--thumb) center/cover;flex:none}
-.st-card[data-k="1"]{--thumb:url(photos/mission.jpg)}
-.st-card[data-k="2"]{--thumb:url(stan-coin.png)}
+#store [data-k="1"] .th{background:url(photos/john-course.jpg) center top/165% auto}
+#store [data-k="2"] .th{background:url(photos/john-stage.jpg) 48% 24%/285% auto}
 .st-card[data-k="3"]{--thumb:url(photos/founders.jpg)}
 #store [data-k="4"] .th{background:url(chat/john-1.jpg) center top/165% auto}
 #store .st-card b{font-size:4.15cqw;line-height:1.2;color:white}
@@ -87,7 +87,7 @@
 @media(max-width:900px){
  #h8-ring .h8-ph[data-i="1"] .portrait{left:-18%;right:-11%}
 }
-#store .st-top .av{object-position:50% 16%}
+#store .st-top .av{width:145%;left:-42%;object-position:50% 32%}
 .p8n{background:#15122e}
 .p8n .h8-proof.flat>div{align-content:start}
 .p8n .h8-proof.flat>div+div{border-left-color:rgba(255,255,255,.05)}
