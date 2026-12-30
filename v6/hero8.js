@@ -7,9 +7,9 @@
   fitTitle();addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
 
   const frames = [...eh.querySelectorAll('.h8-ph')];
-  const play = eh.querySelector('.hero-play');
+  const [prev,next] = eh.querySelectorAll('.hero-nav button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, paused = motion.matches, visible = true, timer;
+  let index = 0, visible = true, timer;
   function show() {
     frames.forEach((frame,i)=>{
       frame.classList.toggle('active',i===index);
@@ -18,26 +18,22 @@
   }
   function schedule(){
     clearTimeout(timer);
-    if(paused || document.hidden || !visible) return;
-    timer=setTimeout(()=>{
-      index=(index+1)%frames.length;
-      show();
-      schedule();
-    },6000);
+    if(motion.matches || document.hidden || !visible) return;
+    timer=setTimeout(()=>step(1),6000);
   }
-  function setPaused(value){
-    paused=value;
-    play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
-    play.querySelector('path').setAttribute('d',paused?'M5 3L16 10L5 17Z':'M6 4v12M14 4v12');
+  function step(direction){
+    index=(index+direction+frames.length)%frames.length;
+    show();
     schedule();
   }
-  play.onclick=()=>setPaused(!paused);
-  motion.addEventListener('change',()=>setPaused(motion.matches));
+  prev.onclick=()=>step(-1);
+  next.onclick=()=>step(1);
+  motion.addEventListener('change',schedule);
   document.addEventListener('visibilitychange',schedule);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     schedule();
   }).observe(eh);
   show();
-  setPaused(paused);
+  schedule();
 })();
