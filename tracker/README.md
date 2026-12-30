@@ -17,3 +17,7 @@ props.utmMedium = referral. Deduplicate successful registrations by account befo
 For an aggregate export place signups.csv beside report.cjs with headers date,signups and one YYYY-MM-DD,number
 row per day including zero days. Do not include personal information. Refresh after the next cache cycle.
 A range with missing days shows a dash. This is a registration-date total, not a click-cohort count.
+
+## PostHog
+v6/measure.js sends pageviews, clicks and scroll depth to the "Stan.com" PostHog project. It skips visitors who send
+Do Not Track or Global Privacy Control, and any host other than stan.com.
